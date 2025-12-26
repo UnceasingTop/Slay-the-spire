@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>杀戮尖塔卡牌沉底概率计算器</title>
+    <style>  
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <script>
+        function chancecalc(){
+          let total = Number(document.getElementById("total").value); //由于input输入的值默认为txt数据，所以需要使用number函数将txt数据转换为数字，否则会出错
+          let target = Number(document.getElementById("target").value);
+          let turn = Number(document.getElementById("turn").value);
+          function subcombination(n){ //计算n!
+            let result=1;
+            for (var i = 1; i < n+1; i++) {
+            result = result*i;
+            }
+            return result;
+          }
+          let probablityall=subcombination(total)/(subcombination(target)*subcombination(total-target)); //计算
+          let probablitylastturn=subcombination(turn)/(subcombination(target)*subcombination(turn-target));
+          let probablityresult=probablitylastturn/probablityall;
+          return probablityresult;
+        }
+  </script>
+  <body>
+    <div style="
+    background-color: #f1f1f1;
+    text-align: center;
+    padding: 40px;
+    ">
+      <a href="https://postimg.cc/Zvqf5BCf" target="_blank"><img src="https://i.postimg.cc/3NXz927H/avatar.png" alt="avatar" width="80px" height="80px"></a>
+    </div>
+    <div style="
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 15px;
+      line-height: 1.7;
+    ">
+    <form oninput="result.value=chancecalc(total.value,target.value,turn.value)">
+        卡牌总数: <input type="number" value="17" id="total"><br>
+        沉底卡牌数量: <input type="number" value="2" id="target"><br>
+        每回合抽牌数: <input type="number" value="5" id="turn"><br>
+        沉底概率=<output name="result"></output>
+    </form>
+
+<p>该计算器可以计算卡组中核心牌沉在最后一轮的概率，卡牌总数指的是卡组数量，沉底卡牌数量为您想计算的核心牌。每回合抽牌数指，每回合抽牌的数量，您可以改为最后一轮抽牌的数量。</p>
+      
+    </div>
+    <div style="
+    background-color: #f1f1f1;
+    text-align: center;
+    padding: 40px;
+    font-size: 12px;
+    ">
+    <p>祝君早日百连！</p>
+    </div>
+  </body>
+
+</html>
